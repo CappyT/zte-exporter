@@ -12,7 +12,7 @@ RUN /venv/bin/pip install --disable-pip-version-check -r /requirements.txt
 # Copy the virtualenv into a distroless image.
 # distroless publishes no versioned tags, so :latest is pinned by digest and
 # renovate rolls the digest forward.
-FROM gcr.io/distroless/python3-debian13:latest@sha256:7fa0d47901299aa0017c9ef24b8306f72567889977242dce2316b5cb81a06a1f
+FROM gcr.io/distroless/python3-debian13:latest@sha256:60f43344eca65b633376f99f3113aed332f18d2413c86338c0e5c05ae24a852b
 COPY --from=build-venv /venv /venv
 COPY ./app /app
 WORKDIR /app
